@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Pro-Tech - For Your Health</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography,aspect-ratio,line-clamp"></script>
+    <!-- GSAP & Flip Plugin for animations -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/Flip.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="antialiased">
+
+    <!-- 
+        =========================================================
+        HEADER SECTION (Contient la Navigation et la Section Hero)
+        =========================================================
+    -->
+    <header class="relative hero-gradient h-screen flex flex-col">
+        
+        <!-- 1. NAVIGATION TOP MIDDLE -->
+        <nav id="top-navbar" class="fixed top-0 left-0 right-0 z-50 p-4 transition duration-300">
+            <div class="max-w-4xl mx-auto flex justify-between items-center bg-gray-900/50 backdrop-blur-md rounded-full px-4 py-1.5 shadow-xl border border-gray-700">
+                <!-- Logo -->
+                <a href="#accueil" class="group flex items-center space-x-2 text-white hover:opacity-80 transition duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 100 100" class="flex-shrink-0 logo-spinner">
+                        <path d="M40 50 L40 20 A10 10 0 0 1 50 10 A10 10 0 0 1 60 20 L60 50" fill="none" stroke="var(--color-logo-green)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M40 50 L40 80 A10 10 0 0 0 50 90 A10 10 0 0 0 60 80 L60 50" fill="none" stroke="var(--color-logo-green)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M50 40 L20 40 A10 10 0 0 1 10 50 A10 10 0 0 1 20 60 L50 60" fill="none" stroke="var(--color-logo-blue)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M50 40 L80 40 A10 10 0 0 0 90 50 A10 10 0 0 0 80 60 L50 60" fill="none" stroke="var(--color-logo-blue)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="50" cy="50" r="10" fill="none" stroke="var(--color-logo-green)" stroke-width="4"/>
+                        <circle cx="50" cy="50" r="4" fill="var(--color-logo-blue)"/>
+                    </svg>
+                    <span class="text-base font-bold text-white leading-none">Medical Pro-Tech</span>
+                </a>
+
+                <!-- Liens de navigation (Top) -->
+                <div class="hidden sm:flex items-center space-x-4 text-gray-200">
+                    <a href="#nous" class="nav-link-top text-xs font-medium transition duration-300 hover:text-white" data-section="nous">Qui sommes-nous</a>
+                    <a href="#services" class="nav-link-top text-xs font-medium transition duration-300 hover:text-white" data-section="services"> Nos Services</a>
+                    <a href="#produits" class="nav-link-top text-xs font-medium transition duration-300 hover:text-white" data-section="produits">Nos Produits</a>
+                    
+                    <a href="#clients" class="nav-link-top text-xs font-medium transition duration-300 hover:text-white" data-section="clients">Clients</a>
+                    <a href="#contact-map" class="nav-link-top text-xs font-medium transition duration-300 hover:text-white" data-section="footer">Contact</a>
+                </div>
+
+                <!-- Theme Toggle -->
+                <button id="theme-toggle" class="relative w-12 h-6 rounded-full bg-gray-700 flex items-center p-1 transition-colors duration-300 focus:outline-none ml-4">
+                    <div id="theme-toggle-indicator" class="w-5 h-5 bg-white rounded-full shadow-md transform transition-transform duration-300 flex items-center justify-center overflow-hidden">
+                        <!-- Icons will be injected by JS -->
+                    </div>
+                </button>
+
+            </div>
+        </nav>
+
+        <!-- 2. SIDEBAR FLOTTANTE (Expandable Sidebar) -->
+        <div id="floating-navbar" class="fixed z-50">
+            <nav class="flex justify-start h-full">
+                <div class="
+                    flex items-start flex-col nav-container w-full
+                    shadow-2xl pointer-events-auto
+                ">
+                    
+                    <!-- Logo / Brand -->
+                    <a href="#accueil" class="group flex items-center p-3 hover:opacity-80 transition duration-300 w-full mb-4 mt-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 100 100" class="flex-shrink-0 brand-logo-svg mx-auto logo-spinner">
+                            <path d="M40 50 L40 20 A10 10 0 0 1 50 10 A10 10 0 0 1 60 20 L60 50" fill="none" stroke="var(--color-logo-green)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M40 50 L40 80 A10 10 0 0 0 50 90 A10 10 0 0 0 60 80 L60 50" fill="none" stroke="var(--color-logo-green)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M50 40 L20 40 A10 10 0 0 1 10 50 A10 10 0 0 1 20 60 L50 60" fill="none" stroke="var(--color-logo-blue)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M50 40 L80 40 A10 10 0 0 0 90 50 A10 10 0 0 0 80 60 L50 60" fill="none" stroke="var(--color-logo-blue)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="50" cy="50" r="10" fill="none" stroke="var(--color-logo-green)" stroke-width="4"/>
+                            <circle cx="50" cy="50" r="4" fill="var(--color-logo-blue)"/>
+                        </svg>
+
+                    </a >
+
+                    <!-- Liens de navigation - Vertical (Icônes + Labels Inclus) -->
+                    <div id="nav-links-sidebar" class="flex flex-col items-center gap-1 w-full flex-grow">
+                        <!-- Icone: Utilisateurs/Profil (Qui sommes-nous) -->
+                        <a href="#nous" class="group nav-link text-gray-200 hover:text-[var(--color-logo-green)]" data-section="nous">
+                            <div class="flex-shrink-0 flex items-center justify-center w-10 h-10 rounded-full bg-white/10 shadow-lg transition-all duration-300 group-hover:bg-white/20 group-hover:scale-105">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2m3-4h4m-4 0a4 4 0 00-4-4V6a4 4 0 014-4h4a4 4 0 014 4v2M7 13h10a4 4 0 004-4V6a4 4 0 00-4-4H7a4 4 0 00-4 4v3a4 4 0 004 4z"></path></svg>
+                            </div>
+                            <span>Qui sommes-nous</span>
+                        </a>
+                        <!-- Icone: Services/Boîte (Services) -->
+                        <a href="#services" class="group nav-link text-gray-200 hover:text-[var(--color-logo-green)]" data-section="services">
+                            <div class="flex-shrink-0 flex items-center justify-center w-10 h-10 rounded-full bg-white/10 shadow-lg transition-all duration-300 group-hover:bg-white/20 group-hover:scale-105">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10m-8-10v10"></path></svg>
+                            </div>
+                            <span>Services</span>
+                        </a>
+                        <!-- Icone: Produits/Sac de courses -->
+                        <a href="#produits" class="group nav-link text-gray-200 hover:text-[var(--color-logo-green)]" data-section="produits">
+                            <div class="flex-shrink-0 flex items-center justify-center w-10 h-10 rounded-full bg-white/10 shadow-lg transition-all duration-300 group-hover:bg-white/20 group-hover:scale-105">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+                            </div>
+                            <span>Nos Produits</span>
+                        </a>
+                        <!-- Icone: Clients/Trophy (Clients) -->
+                        <a href="#clients" class="group nav-link text-gray-200 hover:text-[var(--color-logo-green)]" data-section="clients">
+                            <div class="flex-shrink-0 flex items-center justify-center w-10 h-10 rounded-full bg-white/10 shadow-lg transition-all duration-300 group-hover:bg-white/20 group-hover:scale-105">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 11c0 3.866-3 7-3 7s3 3.134 3 7c0 3.866 3 7 3 7s3-3.134 3-7c0-3.866-3-7-3-7zm0 0V5m0 0a3 3 0 01-3-3h6a3 3 0 01-3 3z"></path></svg>
+                            </div>
+                            <span>Clients</span>
+                        </a>
+                        <!-- Icone: Enveloppe/Carte (Contact) -->
+                        <a href="#contact-map" class="group nav-link text-gray-200 hover:text-[var(--color-logo-green)]" data-section="footer">
+                            <div class="flex-shrink-0 flex items-center justify-center w-10 h-10 rounded-full bg-white/10 shadow-lg transition-all duration-300 group-hover:bg-white/20 group-hover:scale-105">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                            </div>
+                            <span>Contact</span>
+                        </a>
+                    </div>
+
+                </div>
+            </nav>
+        </div>
+
+        <!-- 3. SIDEBAR TRIGGER ICON (Désactivé) -->
+        <div id="sidebar-trigger" class="flex items-center pointer-events-none" style="display: none !important;">
+            <div class="trigger-button flex justify-center items-center text-white pointer-events-auto">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Section Hero (contenu principal du header) -->
+        <div id="accueil" class="relative flex-grow flex items-center top-padding-offset" data-section="accueil">
+            
+            
+            <!-- Main Content (z-index 10) -->
+            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center w-full pb-20 pt-16">
+                <h1 id="animated-title-container" class="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight mb-10 tracking-tight text-white inline-block">
+                    <span id="animated-title-text" class="text-white">Medical Pro-Tech : Innover & Soigner</span>
+                </h1>
+
+                <p id="hero-subtitle" class="text-xl sm:text-2xl font-light mb-8 max-w-3xl mx-auto text-white">
+                    Votre partenaire de confiance pour des solutions technologiques avancées au service de la santé.
+                </p>
+                <div id="hero-buttons" class="flex flex-col sm:flex-row justify-center gap-4">
+                    <a href="#services" class="inline-block bg-[var(--color-primary-blue)] text-white font-bold py-3 px-8 rounded-full shadow-lg hover:bg-transparent hover:border-2 hover:border-[var(--color-primary-blue)] hover:text-[var(--color-primary-blue)] transform hover:scale-105 transition duration-300 hover:shadow-xl">
+                        Découvrir Nos Solutions
+                    </a>
+                    <a href="#contact-map" class="inline-block bg-transparent border-2 border-[var(--color-logo-green)] text-[var(--color-logo-green)] font-bold py-3 px-8 rounded-full hover:bg-[var(--color-logo-green)] hover:text-gray-900 transform hover:scale-105 transition duration-300 hover:shadow-xl">
+                        Nous Contacter
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- 
+        =========================================================
+        MAIN CONTENT (All Sections)
+        =========================================================
+    -->
+    <main class="flex-grow">
+        <section id="heartbeat-separator" class="relative w-full">
+            <div class="ekg-wrapper">
+                <svg class="ekg-svg" preserveAspectRatio="none" viewBox="0 0 2000 100" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="ekg-gradient-1" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="var(--color-primary-blue)" />
+                            <stop offset="50%" stop-color="var(--color-primary-blue)" />
+                            <stop offset="50%" stop-color="var(--color-logo-green)" />
+                            <stop offset="100%" stop-color="var(--color-logo-green)" />
+                        </linearGradient>
+                    </defs>
+                    <!-- Path for a single EKG beat (repeated horizontally by the wrapper's animation) -->
+                    <!-- Le path est centré verticalement à y=50. La viewBox=100 permet d'avoir y=50 au centre des 60px de hauteur -->
+                    <path stroke="url(#ekg-gradient-1)" d="
+                        M 0 50 
+                        L 50 50 
+                        C 60 40, 70 30, 80 45  
+                        L 100 50 
+                        L 130 50
+                        L 150 70 
+                        L 170 30 
+                        L 190 60
+                        L 210 50 
+                        L 300 50 
+                        L 350 40 
+                        C 370 35, 400 45, 420 50 
+                        L 1000 50 
+                        M 1000 50
+                        L 1050 50 
+                        C 1060 40, 1070 30, 1080 45  
+                        L 1100 50 
+                        L 1130 50
+                        L 1150 70 
+                        L 1170 30 
+                        L 1190 60
+                        L 1210 50 
+                        L 1300 50 
+                        L 1350 40 
+                        C 1370 35, 1400 45, 1420 50 
+                        L 2000 50 
+                    "/>
+                </svg>
+            </div>
+        </section>
+
+        
+        <!-- Section 2: Qui sommes-nous -->
+        <section id="nous" class="h-screen bg-gray-950 text-gray-200 flex flex-col justify-center" data-section="nous"> 
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center w-full">
+                <div class="section-title-container mb-8">
+                    <i class="bi bi-heart-pulse section-icon"></i>
+                    <h2 class="text-3xl font-bold section-title">Qui sommes-nous ?</h2>
+                </div>
+                <p class="max-w-4xl mx-auto text-xl text-gray-300 leading-relaxed fade-in-up-animation text-justify mb-12" style="animation-delay: 0.4s;">
+                    Notre société est spécialisée dans le domaine du diagnostic du sommeil et l'accompagnement des personnes souffrant de troubles tels que l'apnée du sommeil, l'insomnie ou les troubles respiratoires nocturnes. Grâce à notre expertise médicale et technique, nous offrons des solutions complètes et personnalisées pour améliorer la qualité du sommeil et le confort de vie &emsp; &emsp; &emsp; &emsp;  &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp;  de nos patients.
+                </p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-10">
+                    <div class="info-card flex flex-col items-center text-center p-6 rounded-xl border border-gray-700 bg-gray-800 shadow-xl hover:shadow-blue-500/50 hover:border-blue-500 transition duration-300 transform hover:-translate-y-1 fade-in-up-animation"
+                         style="animation-delay: 0.6s;"
+                         data-title="Nos Slogans"
+                         data-long-description="<ul class='space-y-3 text-left text-gray-300'><li class='flex items-start'><svg class='w-5 h-5 text-[var(--color-logo-green)] mr-3 mt-1 flex-shrink-0' fill='currentColor' viewBox='0 0 20 20'><path fill-rule='evenodd' d='M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z' clip-rule='evenodd'></path></svg><span>Dormez mieux, vivez mieux.</span></li><li class='flex items-start'><svg class='w-5 h-5 text-[var(--color-logo-green)] mr-3 mt-1 flex-shrink-0' fill='currentColor' viewBox='0 0 20 20'><path fill-rule='evenodd' d='M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z' clip-rule='evenodd'></path></svg><span>La technologie qui transforme vos nuits.</span></li><li class='flex items-start'><svg class='w-5 h-5 text-[var(--color-logo-green)] mr-3 mt-1 flex-shrink-0' fill='currentColor' viewBox='0 0 20 20'><path fill-rule='evenodd' d='M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z' clip-rule='evenodd'></path></svg><span>Votre sommeil mérite la meilleure technologie.</span></li><li class='flex items-start'><svg class='w-5 h-5 text-[var(--color-logo-green)] mr-3 mt-1 flex-shrink-0' fill='currentColor' viewBox='0 0 20 20'><path fill-rule='evenodd' d='M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z' clip-rule='evenodd'></path></svg><span>Des solutions intelligentes pour un sommeil sain.</span></li><li class='flex items-start'><svg class='w-5 h-5 text-[var(--color-logo-green)] mr-3 mt-1 flex-shrink-0' fill='currentColor' viewBox='0 0 20 20'><path fill-rule='evenodd' d='M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z' clip-rule='evenodd'></path></svg><span>Votre partenaire sommeil, 24h sur 24.</span></li><li class='flex items-start'><svg class='w-5 h-5 text-[var(--color-logo-green)] mr-3 mt-1 flex-shrink-0' fill='currentColor' viewBox='0 0 20 20'><path fill-rule='evenodd' d='M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z' clip-rule='evenodd'></path></svg><span>L’expertise qui veille sur vos nuits.</span></li><li class='flex items-start'><svg class='w-5 h-5 text-[var(--color-logo-green)] mr-3 mt-1 flex-shrink-0' fill='currentColor' viewBox='0 0 20 20'><path fill-rule='evenodd' d='M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z' clip-rule='evenodd'></path></svg><span>Un accompagnement professionnel pour des nuits sereines.</span></li></ul>">
+                        <div class="text-4xl mb-3 text-[var(--color-primary-blue)]">📣</div>
+                        <h4 class="text-xl font-semibold text-white mb-2">Nos Slogans</h4>
+                        <p class="text-gray-400 text-sm">Nos devises pour un sommeil réparateur <br>
+                        et une vie meilleure.</p>
+                    </div>
+                    <div class="info-card flex flex-col items-center text-center p-6 rounded-xl border border-gray-700 bg-gray-800 shadow-xl hover:shadow-lime-400/50 hover:border-lime-400 transition duration-300 transform hover:-translate-y-1 fade-in-up-animation"
+                         style="animation-delay: 0.8s;"
+                         data-title="Pourquoi Nous Choisir ?"
+                         data-long-description="<ul class='space-y-3 text-left text-gray-300'><li class='flex items-start'><svg class='w-5 h-5 text-[var(--color-logo-green)] mr-3 mt-1 flex-shrink-0' fill='currentColor' viewBox='0 0 20 20'><path fill-rule='evenodd' d='M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z' clip-rule='evenodd'></path></svg><span>Expertise reconnue dans le diagnostic du sommeil</span></li><li class='flex items-start'><svg class='w-5 h-5 text-[var(--color-logo-green)] mr-3 mt-1 flex-shrink-0' fill='currentColor' viewBox='0 0 20 20'><path fill-rule='evenodd' d='M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z' clip-rule='evenodd'></path></svg><span>Équipements fiables et innovants</span></li><li class='flex items-start'><svg class='w-5 h-5 text-[var(--color-logo-green)] mr-3 mt-1 flex-shrink-0' fill='currentColor' viewBox='0 0 20 20'><path fill-rule='evenodd' d='M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z' clip-rule='evenodd'></path></svg><span>Service rapide et personnalisé</span></li><li class='flex items-start'><svg class='w-5 h-5 text-[var(--color-logo-green)] mr-3 mt-1 flex-shrink-0' fill='currentColor' viewBox='0 0 20 20'><path fill-rule='evenodd' d='M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z' clip-rule='evenodd'></path></svg><span>Support technique et médical permanent</span></li></ul>">
+                        <div class="text-4xl mb-3 text-[var(--color-vibrant-green)]">👍</div>
+                        <h4 class="text-xl font-semibold text-white mb-2">Pourquoi Nous Choisir ?</h4>
+                        <p class="text-gray-400 text-sm">Expertise, équipements innovants,<br>
+                         et service personnalisé pour votre santé.</p>
+                    </div>
+                    <div class="info-card flex flex-col items-center text-center p-6 rounded-xl border border-gray-700 bg-gray-800 shadow-xl hover:shadow-violet-500/50 hover:border-violet-500 transition duration-300 transform hover:-translate-y-1 fade-in-up-animation"
+                         style="animation-delay: 1.0s;"
+                         data-title="Notre Engagement"
+                         data-long-description="<ul class='space-y-3 text-left text-gray-300'><li class='flex items-start'><svg class='w-5 h-5 text-[var(--color-logo-green)] mr-3 mt-1 flex-shrink-0' fill='currentColor' viewBox='0 0 20 20'><path fill-rule='evenodd' d='M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z' clip-rule='evenodd'></path></svg><span>Placer le patient au cœur de notre mission.</span></li><li class='flex items-start'><svg class='w-5 h-5 text-[var(--color-logo-green)] mr-3 mt-1 flex-shrink-0' fill='currentColor' viewBox='0 0 20 20'><path fill-rule='evenodd' d='M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z' clip-rule='evenodd'></path></svg><span>Offrir un accompagnement professionnel, humain et accessible.</span></li><li class='flex items-start'><svg class='w-5 h-5 text-[var(--color-logo-green)] mr-3 mt-1 flex-shrink-0' fill='currentColor' viewBox='0 0 20 20'><path fill-rule='evenodd' d='M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z' clip-rule='evenodd'></path></svg><span>Bâtir une relation basée sur la confiance.</span></li><li class='flex items-start'><svg class='w-5 h-5 text-[var(--color-logo-green)] mr-3 mt-1 flex-shrink-0' fill='currentColor' viewBox='0 0 20 20'><path fill-rule='evenodd' d='M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z' clip-rule='evenodd'></path></svg><span>Garantir la qualité des équipements.</span></li><li class='flex items-start'><svg class='w-5 h-5 text-[var(--color-logo-green)] mr-3 mt-1 flex-shrink-0' fill='currentColor' viewBox='0 0 20 20'><path fill-rule='evenodd' d='M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z' clip-rule='evenodd'></path></svg><span>Assurer un suivi continu.</span></li></ul>">
+                        <div class="text-4xl mb-3 text-[var(--color-light-violet)]">🤝</div>
+                        <h4 class="text-xl font-semibold text-white mb-2">Notre Engagement</h4>
+                        <p class="text-gray-400 text-sm">Un accompagnement professionnel, <br>
+                        humain et accessible pour chaque patient.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Heartbeat Separator (EKG Animé) -->
+        <!-- Placé directement entre deux sections sombres pour un effet visuel continu -->
+        <section id="heartbeat-separator" class="relative w-full">
+            <div class="ekg-wrapper">
+                <svg class="ekg-svg" preserveAspectRatio="none" viewBox="0 0 2000 100" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="ekg-gradient-2" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="var(--color-logo-green)" />
+                            <stop offset="50%" stop-color="var(--color-logo-green)" />
+                            <stop offset="50%" stop-color="var(--color-primary-blue)" />
+                            <stop offset="100%" stop-color="var(--color-primary-blue)" />
+                        </linearGradient>
+                    </defs>
+                    <!-- Path for a single EKG beat (repeated horizontally by the wrapper's animation) -->
+                    <!-- Le path est centré verticalement à y=50. La viewBox=100 permet d'avoir y=50 au centre des 60px de hauteur -->
+                    <path stroke="url(#ekg-gradient-2)" d="
+                        M 0 50 
+                        L 80 50 L 100 30 L 120 70 L 140 45 L 160 55 L 180 50 
+                        L 300 50 C 320 60, 340 60, 360 50 L 400 50 L 420 60 L 440 40 L 460 50 
+                        L 1000 50 
+                        M 1000 50
+                        L 1080 50 L 1100 30 L 1120 70 L 1140 45 L 1160 55 L 1180 50 
+                        L 1300 50 C 1320 60, 1340 60, 1360 50 L 1400 50 L 1420 60 L 1440 40 L 1460 50 
+                        L 2000 50 
+                    "/>
+                </svg>
+            </div>
+        </section>
+
+        <!-- Section 3: Nos Services -->
+        <section id="services" class="bg-gray-950 text-gray-200 py-20" data-section="services"> 
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+                <div class="section-title-container mb-12">
+                    <i class="bi bi-hospital section-icon"></i>
+                    <h2 class="text-4xl font-bold section-title">Nos Services</h2>
+                </div>
+                
+                <!-- Main Services Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+                    <!-- Service Card: Diagnostic -->
+                    <div class="bg-gray-800 p-6 rounded-xl shadow-lg border-t-4 border-[var(--color-primary-blue)] h-full">
+                        <h3 class="text-2xl font-bold text-[var(--color-primary-blue)] mb-4">🔎 Diagnostic du sommeil</h3>
+                        <p class="mb-4">Nous réalisons des examens de dépistage et d’analyse du sommeil. Notre équipe vous accompagne dans :</p>
+                        <ul class="list-disc list-inside space-y-2 text-gray-300">
+                            <li>La mise en place des appareils d’enregistrement</li>
+                            <li>L’interprétation des résultats</li>
+                            <li>Le suivi et l’orientation thérapeutique</li>
+                        </ul>
+                    </div>
+
+                    <!-- Service Card: Vente -->
+                    <div class="bg-gray-800 p-6 rounded-xl shadow-lg border-t-4 border-[var(--color-vibrant-green)] h-full">
+                        <h3 class="text-2xl font-bold text-[var(--color-vibrant-green)] mb-4">🛠 Vente d’appareils</h3>
+                        <p class="mb-4">Nous proposons une large gamme d’appareils destinés au traitement des troubles du sommeil :</p>
+                        <ul class="list-disc list-inside space-y-2 text-gray-300">
+                            <li>CPAP / PPC (pression positive continue)</li>
+                            <li>Masques et accessoires</li>
+                            <li>Oxymètres et équipements de contrôle</li>
+                        </ul>
+                        <p class="mt-4 text-sm italic">Dispositifs certifiés pour efficacité, confort et sécurité.</p>
+                    </div>
+
+                    <!-- Service Card: Location -->
+                    <div class="bg-gray-800 p-6 rounded-xl shadow-lg border-t-4 border-[var(--color-primary-blue)] h-full">
+                        <h3 class="text-2xl font-bold text-[var(--color-primary-blue)] mb-4">🔑 Location d’appareils</h3>
+                        <p class="mb-4">Un service flexible de location, idéal for les essais ou les traitements de courte durée.</p>
+                        <ul class="list-disc list-inside space-y-2 text-gray-300">
+                            <li>Installation et formation à domicile</li>
+                            <li>Assistance technique</li>
+                            <li>Suivi personnalisé durant la location</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Additional Info Section -->
+                <div class="pt-12 border-t border-gray-800 grid md:grid-cols-3 gap-8">
+                    <div class="bg-gray-800 p-6 rounded-xl shadow-lg border-t-4 border-[var(--color-vibrant-green)] h-full">
+                         <h4 class="font-bold text-xl mb-3 text-[var(--color-vibrant-green)]">⚙️ Analyse précise et technologie avancée</h4>
+                         <p class="text-gray-400">Solutions de diagnostic haute performance pour une évaluation complète de vos troubles du sommeil : polygraphies, études du sommeil, et rapports techniques clairs.</p>
+                    </div>
+                    <div class="bg-gray-800 p-6 rounded-xl shadow-lg border-t-4 border-[var(--color-primary-blue)] h-full">
+                         <h4 class="font-bold text-xl mb-3 text-[var(--color-primary-blue)]">⚙️ Accompagnement et Suivi continus</h4>
+                         <p class="text-gray-400">Un suivi professionnel pour maximiser la performance de votre équipement : télé-suivi, ajustement des paramètres, conseils personnalisés et remplacement rapide des accessoires.</p>
+                    </div>
+                    <div class="bg-gray-800 p-6 rounded-xl shadow-lg border-t-4 border-[var(--color-vibrant-green)] h-full">
+                         <h4 class="font-bold text-xl mb-3 text-[var(--color-vibrant-green)]">⚙️ Maintenance & Support Technique</h4>
+                         <p class="text-gray-400">Entretien complet de votre matériel : nettoyage, contrôle, révision, mise à jour des réglages et service technique express. Votre sécurité est notre priorité.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+ 
+        <section id="heartbeat-separator" class="relative w-full">
+            <div class="ekg-wrapper">
+                <svg class="ekg-svg" preserveAspectRatio="none" viewBox="0 0 2000 100" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="ekg-gradient-3" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="var(--color-primary-blue)" />
+                            <stop offset="50%" stop-color="var(--color-primary-blue)" />
+                            <stop offset="50%" stop-color="var(--color-logo-green)" />
+                            <stop offset="100%" stop-color="var(--color-logo-green)" />
+                        </linearGradient>
+                    </defs>
+                    <!-- Path for a single EKG beat (repeated horizontally by the wrapper's animation) -->
+                    <!-- Le path est centré verticalement à y=50. La viewBox=100 permet d'avoir y=50 au centre des 60px de hauteur -->
+                    <path stroke="url(#ekg-gradient-3)" d="
+                        M 0 50 
+                        L 50 50 
+                        C 60 40, 70 30, 80 45  
+                        L 100 50 
+                        L 130 50
+                        L 150 70 
+                        L 170 30 
+                        L 190 60
+                        L 210 50 
+                        L 300 50 
+                        L 350 40 
+                        C 370 35, 400 45, 420 50 
+                        L 1000 50 
+                        M 1000 50
+                        L 1050 50 
+                        C 1060 40, 1070 30, 1080 45  
+                        L 1100 50 
+                        L 1130 50
+                        L 1150 70 
+                        L 1170 30 
+                        L 1190 60
+                        L 1210 50 
+                        L 1300 50 
+                        L 1350 40 
+                        C 1370 35, 1400 45, 1420 50 
+                        L 2000 50 
+                    "/>
+                </svg>
+            </div>
+        </section>
+ 
+        <!-- Section 4: Nos Produits -->
+        <section id="produits" class="h-screen bg-gray-950 text-gray-200 flex flex-col" data-section="produits">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex-grow flex flex-col justify-center py-16 md:py-20">
+                <div class="section-title-container mb-12">
+                    <i class="bi bi-box-seam section-icon"></i>
+                    <h2 class="text-4xl font-bold section-title">Nos Produits</h2>
+                </div>
+
+                <!-- Filtres et Recherche -->
+                <div class="flex flex-col md:flex-row gap-4 mb-8 items-center">
+                    <div class="relative flex-grow w-full md:w-auto">
+                        <input type="text" id="product-search" placeholder="Rechercher un produit..." class="w-full bg-gray-800 border border-gray-700 rounded-full py-2 px-4 pl-10 text-white focus:outline-none focus:ring-2 focus:ring-[var(--color-primary-blue)]">
+                        <svg class="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    </div>
+                    <div id="product-categories" class="flex flex-wrap gap-2 justify-center">
+                        <button class="category-filter-btn active" data-category="all">Tous</button>
+                        <button class="category-filter-btn" data-category="cpap">CPAP</button>
+                        <button class="category-filter-btn" data-category="vni">VNI</button>
+                        <button class="category-filter-btn" data-category="masques">Masques</button>
+                        <button class="category-filter-btn" data-category="concentrateurs">Concentrateurs</button>
+                        <button class="category-filter-btn" data-category="accessoires">Accessoires</button>
+                    </div>
+                </div>
+
+                <!-- Conteneur du Slider de Produits -->
+                <div class="relative w-full">
+                    <!-- Bouton Précédent -->
+                    <button id="product-slider-prev" class="product-slider-arrow -left-5 md:-left-12 disabled">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                    </button>
+
+                    <!-- Bouton Suivant -->
+                    <button id="product-slider-next" class="product-slider-arrow -right-5 md:-right-12">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </button>
+
+
+                    <div id="product-slider-viewport" class="overflow-hidden">
+                        <div id="product-grid" class="flex gap-6 transition-transform duration-500 ease-in-out">
+                            <!-- Les cartes de produits seront ici -->
+
+
+                    <!-- Produit 1: CPAP -->
+                    <div class="product-card bg-gray-800 rounded-xl overflow-hidden shadow-lg border border-gray-700 flex flex-col" data-category="cpap">
+                        <img src="images/type1/BMC.jpg" alt="Appareil PPC/CPAP pour l'apnée du sommeil" class="w-full h-48 object-cover">
+                        <div class="p-4 flex flex-col flex-grow">
+                            <h4 class="text-xl font-semibold text-white mb-2">BMC G3 A20</h4>
+                            <p class="text-gray-400 text-sm mb-4 flex-grow">Appareil CPAP BMC G3 A20 est la toute nouvelle génération d’appareils à pression fixe de base de BMC,
+                            avec humidificateur intégré, tubulure chauffante et connectivité sans fil.</p>
+                            <div class="mt-auto"></div>
+                        </div>
+                    </div>  
+                    <!-- Produit 2: CPAP -->
+                    <div class="product-card bg-gray-800 rounded-xl overflow-hidden shadow-lg border border-gray-700 flex flex-col" data-category="cpap">
+                        <img src="images/type1/RESMEDMINI.jpeg" alt="Appareil PPC/CPAP Auto-piloté" class="w-full h-48 object-cover">
+                        <div class="p-4 flex flex-col flex-grow">
+                            <h4 class="text-xl font-semibold text-white mb-2">RESMED MINI</h4>
+                            <p class="text-gray-400 text-sm mb-4 flex-grow">Ajuste automatiquement la pression en fonction de vos besoins respiratoires tout au long de la nuit.</p>
+                            <div class="mt-auto"></div>
+                        </div>
+                    </div>
+                    <!-- Produit 3: CPAP -->
+                    <div class="product-card bg-gray-800 rounded-xl overflow-hidden shadow-lg border border-gray-700 flex flex-col" data-category="cpap">
+                        <img src="images/type1/RESMEDS11.jpg" alt="PPC de Voyage" class="w-full h-48 object-cover">
+                        <div class="p-4 flex flex-col flex-grow">
+                            <h4 class="text-xl font-semibold text-white mb-2">RESMED S11</h4>
+                            <p class="text-gray-400 text-sm mb-4 flex-grow">C’est ce qu’accomplit l’AirSense 11 Auto de ResMed en maximisant votre confort grâce à son humidificateur
+chauffant intégré et à sa technologie de santé numérique améliorée.</p>
+                            <div class="mt-auto"></div>
+                        </div>
+                    </div>
+                    <!-- Produit 4: CPAP -->
+                    <div class="product-card bg-gray-800 rounded-xl overflow-hidden shadow-lg border border-gray-700 flex flex-col" data-category="cpap">
+                        <img src="images/type1/S10.jpeg" alt="PPC à Double Niveau (BiPAP)" class="w-full h-48 object-cover">
+                        <div class="p-4 flex flex-col flex-grow">
+                            <h4 class="text-xl font-semibold text-white mb-2">RESMED S10</h4>
+                            <p class="text-gray-400 text-sm mb-4 flex-grow">Le ResMed AirSense™ 10 AutoSet™ fonctionne avec un algorithme capable de gérer tous les paramètres
+pour s’adapter aux besoins de chacun. Cet algorithme fixe la pression la plus adéquate pour traiter
+efficacement l’apnée.</p>
+                            <div class="mt-auto"></div>
+                        </div>
+                    </div>
+                    <!-- Produit 5: CPAP -->
+                    <div class="product-card bg-gray-800 rounded-xl overflow-hidden shadow-lg border border-gray-700 flex flex-col" data-category="cpap">
+                        <img src="images/type1/SMART.jpeg" alt="Pack Essentiel PPC" class="w-full h-48 object-cover">
+                        <div class="p-4 flex flex-col flex-grow">
+                            <h4 class="text-xl font-semibold text-white mb-2">CPAP SMART</h4>
+                            <p class="text-gray-400 text-sm mb-4 flex-grow">Un CPAP Smart est un appareil de pression positive continue (CPAP) utilisé pour traiter l’apnée du sommeil en maintenant les voies respiratoires ouvertes pendant le sommeil. Les modèles dits Smart ajustent automatiquement la pression en fonction de la respiration du patient pour plus de confort et d’efficacité.</p>
+                            <div class="mt-auto"></div>
+                        </div>
+                    </div>
+
+                    <!-- Produit 2: VNI -->
+                    <div class="product-card bg-gray-800 rounded-xl overflow-hidden shadow-lg border border-gray-700 flex flex-col" data-category="vni">
+                        <img src="images/TYPE2/astral.png" alt="Appareil de Ventilation Non Invasive (VNI)" class="w-full h-48 object-cover">
+                        <div class="p-4 flex flex-col flex-grow">
+                            <h4 class="text-xl font-semibold text-white mb-2">ASTRAL</h4>
+                            <p class="text-gray-400 text-sm mb-4 flex-grow">L’Astral 150 est un ventilateur de support de vie portable qui fournit une ventilation invasive et non invasive pour les patients ayant besoin d’assistance respiratoire, à domicile ou à l’hôpital. Il est léger, facile à utiliser, offre plusieurs modes de ventilation et peut être connecté pour surveillance à distance.</p>
+                            <div class="mt-auto"></div>
+                        </div>
+                    </div>
+                    <!-- Produit 2: VNI -->
+                    <div class="product-card bg-gray-800 rounded-xl overflow-hidden shadow-lg border border-gray-700 flex flex-col" data-category="vni">
+                        <img src="images/TYPE2/lumus.png" alt="Ventilateur VNI Portable" class="w-full h-48 object-cover">
+                        <div class="p-4 flex flex-col flex-grow">
+                            <h4 class="text-xl font-semibold text-white mb-2">lumus 150</h4>
+                            <p class="text-gray-400 text-sm mb-4 flex-grow">Le Lumis 150 est un appareil de ventilation non invasive qui aide les patients à mieux respirer grâce à des modes automatiques et un réglage précis de la pression. Il est compact, confortable et adapté à une utilisation à domicile ou en clinique.
+                            <div class="mt-auto"></div>
+                        </div>
+                    </div>
+                    <!-- Produit 3: VNI -->
+                    <div class="product-card bg-gray-800 rounded-xl overflow-hidden shadow-lg border border-gray-700 flex flex-col" data-category="vni">
+                        <img src="images/TYPE2/steral.png" alt="VNI avec Humidificateur Intégré" class="w-full h-48 object-cover">
+                        <div class="p-4 flex flex-col flex-grow">
+                            <h4 class="text-xl font-semibold text-white mb-2">STELLAR 150 </h4>
+                            <p class="text-gray-400 text-sm mb-4 flex-grow">Le Stellar 150 est un ventilateur portable pour ventilation non invasive et invasive, adapté aux patients adultes et pédiatriques avec insuffisance respiratoire, utilisé à domicile ou en milieu clinique. Il offre plusieurs modes de ventilation intelligents (iVAPS, CPAP, ST, etc.) pour s’ajuster automatiquement aux besoins respiratoires du patient</p>
+                            <div class="mt-auto"></div>
+                        </div>
+                    </div>
+
+                    <!-- Produit 3: Masques -->
+                    <div class="product-card bg-gray-800 rounded-xl overflow-hidden shadow-lg border border-gray-700 flex flex-col" data-category="masques">
+                        <img src="images/TYPE4/M1.png" alt="Masque nasal pour appareil PPC/CPAP" class="w-full h-48 object-cover">
+                        <div class="p-4 flex flex-col flex-grow">
+                            <h4 class="text-xl font-semibold text-white mb-2">Airfit N20</h4>
+                            <p class="text-gray-400 text-sm mb-4 flex-grow">Le masque nasal AirFit N20 est un masque CPAP compact et confortable qui couvre les narines pour le traitement de l’apnée du sommeil. Il utilise un coussin en silicone InfinitySeal™ qui s’adapte à la forme du visage pour une étanchéité fiable, et des clips magnétiques pour un enfilage et retrait facile.</p>
+                            <div class="mt-auto">
+                                
+                            </div>
+                        </div>
+                    </div>
+                    <!-- More Masques -->
+                    <div class="product-card bg-gray-800 rounded-xl overflow-hidden shadow-lg border border-gray-700 flex flex-col" data-category="masques"><img src="images/TYPE4/M2.png" alt="Masque Facial Intégral" class="w-full h-48 object-cover"><div class="p-4 flex flex-col flex-grow"><h4 class="text-xl font-semibold text-white mb-2">Airfit F20 </h4><p class="text-gray-400 text-sm mb-4 flex-grow">Le masque AirFit F20 est un masque CPAP facial complet qui couvre nez et bouche pour le traitement de l’apnée du sommeil. Il offre un coussin confortable et étanche, une liberté de mouvement et un ajustement simple, idéal pour ceux qui respirent par la bouche ou bougent beaucoup la nuit.</p><div class="mt-auto"></div></div></div>
+                    <div class="product-card bg-gray-800 rounded-xl overflow-hidden shadow-lg border border-gray-700 flex flex-col" data-category="masques"><img src="images/TYPE4/M3.png" alt="Masque Narinaire (Pillows)" class="w-full h-48 object-cover"><div class="p-4 flex flex-col flex-grow"><h4 class="text-xl font-semibold text-white mb-2">Airfit F30i </h4><p class="text-gray-400 text-sm mb-4 flex-grow">Le masque AirFit F30i est un masque CPAP nasal/frontal qui libère le visage en plaçant l’appui sous le nez, offrant confort, liberté de mouvement et étanchéité fiable, même pour ceux qui dorment sur le côté ou bougent beaucoup. Il est discret, facile à ajuster.</p><div class="mt-auto"></div></div></div>
+                    <div class="product-card bg-gray-800 rounded-xl overflow-hidden shadow-lg border border-gray-700 flex flex-col" data-category="masques"><img src="images/TYPE4/M4.png" alt="Masque pour Femme" class="w-full h-48 object-cover"><div class="p-4 flex flex-col flex-grow"><h4 class="text-xl font-semibold text-white mb-2">Eson 2 avec deux coussins</h4><p class="text-gray-400 text-sm mb-4 flex-grow">Le Esòn 2 est un masque CPAP nasal utilisé pour le traitement de l’apnée du sommeil. Il est livré avec deux coussins interchangeables pour un confort et un ajustement personnalisés, offrant une étanchéité fiable, une liberté de mouvement et une réduction des fuites d’air.</p><div class="mt-auto"></div></div></div>
+                    <div class="product-card bg-gray-800 rounded-xl overflow-hidden shadow-lg border border-gray-700 flex flex-col" data-category="masques"><img src="images/TYPE4/M5.png" alt="Masque Pédiatrique" class="w-full h-48 object-cover"><div class="p-4 flex flex-col flex-grow"><h4 class="text-xl font-semibold text-white mb-2">Vitera</h4><p class="text-gray-400 text-sm mb-4 flex-grow">Le **masque Vitera est un masque CPAP nasal confortable et discret, conçu avec un coussin souple et flexible qui s’adapte facilement au visage. Il offre une étanchéité fiable, une liberté de mouvement pendant le sommeil et un ajustement simple, pour un traitement efficace de l’apnée du sommeil.</p><div class="mt-auto"></div></div></div>
+                    <div class="product-card bg-gray-800 rounded-xl overflow-hidden shadow-lg border border-gray-700 flex flex-col" data-category="masques"><img src="images/TYPE4/M6.png" alt="Masque Minimaliste" class="w-full h-48 object-cover"><div class="p-4 flex flex-col flex-grow"><h4 class="text-xl font-semibold text-white mb-2">Philips Respironics Dreamwear</h4><p class="text-gray-400 text-sm mb-4 flex-grow">Le masque DreamWear de Philips Respironics est un masque CPAP nasal innovant qui offre confort, liberté de mouvement et étanchéité fiable, avec un coussin sous le nez et un raccord au sommet de la tête pour dormir dans toutes les positions.</p><div class="mt-auto"></div></div></div>
+                    <div class="product-card bg-gray-800 rounded-xl overflow-hidden shadow-lg border border-gray-700 flex flex-col" data-category="masques"><img src="images/TYPE4/M7.png" alt="Kit d'Adaptation Masques" class="w-full h-48 object-cover"><div class="p-4 flex flex-col flex-grow"><h4 class="text-xl font-semibold text-white mb-2">Philips Respironics AMARA VIEW</h4><p class="text-gray-400 text-sm mb-4 flex-grow">Le masque Amara View de Philips Respironics est un masque CPAP facial avec coussin sous le nez, offrant confort, liberté de mouvement et étanchéité fiable, tout en préservant le champ de vision.</p><div class="mt-auto"></div></div></div>
+
+                    <!-- Produit 4: Concentrateurs -->
+                    <div class="product-card bg-gray-800 rounded-xl overflow-hidden shadow-lg border border-gray-700 flex flex-col" data-category="concentrateurs">
+                        <img src="images/TYPE3/C1.png" alt="Concentrateur d'oxygène portable" class="w-full h-48 object-contain bg-white/5">
+                        <div class="p-4 flex flex-col flex-grow">
+                            <h4 class="text-xl font-semibold text-white mb-2">Concentrateur d’oxygène 5L</h4>
+                            <p class="text-gray-400 text-sm mb-4 flex-grow">Un concentrateur d’oxygène 5 L est un dispositif médical qui produit de l’oxygène enrichi à partir de l’air ambiant pour fournir un apport continu jusqu’à 5 litres par minute aux patients ayant besoin d’oxygénothérapie à domicile ou en clinique. Il est stable, silencieux, réglable et conçu pour une utilisation 24 h/24, avec des systèmes d’alarme de sécurité intégrés</p>
+                            <div class="mt-auto"></div>
+                        </div>
+                    </div>
+                    <!-- More Concentrateurs -->
+                    <div class="product-card bg-gray-800 rounded-xl overflow-hidden shadow-lg border border-gray-700 flex flex-col" data-category="concentrateurs"><img src="images/TYPE3/C2.png" alt="Concentrateur d’oxygène 10L" class="w-full h-48 object-contain bg-white/5"><div class="p-4 flex flex-col flex-grow"><h4 class="text-xl font-semibold text-white mb-2">Concentrateur d’oxygène 10L</h4><p class="text-gray-400 text-sm mb-4 flex-grow">Un concentrateur d’oxygène 10 L est un appareil médical qui produit de l’oxygène enrichi à partir de l’air ambiant et fournit jusqu’à 10 litres par minute, pour les patients nécessitant une oxygénothérapie à domicile ou en clinique. Il est fiable, réglable, silencieux et conçu pour une utilisation continue avec sécurité optimale.
+</p><div class="mt-auto"></div></div></div>
+
+                    <div class="product-card bg-gray-800 rounded-xl overflow-hidden shadow-lg border border-gray-700 flex flex-col" data-category="concentrateurs"><img src="images/TYPE3/C3.png" alt="Concentrateur d’oxygène portable (dose pulsé)" class="w-full h-48 object-contain bg-white/5"><div class="p-4 flex flex-col flex-grow"><h4 class="text-xl font-semibold text-white mb-2">Concentrateur d’oxygène portable (dose pulsé)</h4><p class="text-gray-400 text-sm mb-4 flex-grow">
+                     Un concentrateur d’oxygène portable à dose pulsée est un appareil léger et mobile qui délivre de l’oxygène enrichi en petites bouffées (pulses) au moment de l’inspiration, pour optimiser l’autonomie de la batterie et faciliter la mobilité des patients nécessitant une oxygénothérapie en déplacement./p><div class="mt-auto"></div></div></div>
+                    <!-- Produit 5: Accessoires -->
+                    <div class="product-card bg-gray-800 rounded-xl overflow-hidden shadow-lg border border-gray-700 flex flex-col" data-category="accessoires">
+                        <img src="images/TYPE5/A1.jpg" alt="Accessoires pour appareils respiratoires" class="w-full h-48 object-cover">
+                        <div class="p-4 flex flex-col flex-grow">
+                            <h4 class="text-xl font-semibold text-white mb-2">HUMID AIR</h4>
+                            <p class="text-gray-400 text-sm mb-4 flex-grow">HumidAir : humidificateur chauffant pour CPAP qui ajoute de l’humidité à l’air, réduisant la sécheresse nasale et buccale pour un meilleur confort pendant le sommeil.</p>
+                            <div class="mt-auto"></div>
+                        </div>
+                    </div>
+                    <!-- More Accessoires -->
+                    <div class="product-card bg-gray-800 rounded-xl overflow-hidden shadow-lg border border-gray-700 flex flex-col" data-category="accessoires"><img src="images/TYPE5/A2.jpg" alt="Filtres pour PPC/VNI" class="w-full h-48 object-cover"><div class="p-4 flex flex-col flex-grow"><h4 class="text-xl font-semibold text-white mb-2">CIRCUIT SLIMLINE </h4><p class="text-gray-400 text-sm mb-4 flex-grow">circuit respiratoire léger et flexible pour appareils CPAP ou ventilateurs, conçu pour faciliter le passage de l’air entre le masque et l’appareil tout en offrant confort et maniabilité.</p><div class="mt-auto"></div></div></div>
+                    <div class="product-card bg-gray-800 rounded-xl overflow-hidden shadow-lg border border-gray-700 flex flex-col" data-category="accessoires"><img src="images/TYPE5/A3.jpg" alt="Circuits Chauffants" class="w-full h-48 object-cover"><div class="p-4 flex flex-col flex-grow"><h4 class="text-xl font-semibold text-white mb-2">RESMED AIRSENSE 10</h4><p class="text-gray-400 text-sm mb-4 flex-grow">ResMed AirSense 10 : appareil CPAP moderne pour le traitement de l’apnée du sommeil, offrant pression automatique, humidification intégrée et fonctionnalités intelligentes.</p><div class="mt-auto"></div></div></div>
+                    <div class="product-card bg-gray-800 rounded-xl overflow-hidden shadow-lg border border-gray-700 flex flex-col" data-category="accessoires"><img src="images/TYPE5/A4.jpeg" alt="Batteries externes et Alimentations" class="w-full h-48 object-cover"><div class="p-4 flex flex-col flex-grow"><h4 class="text-xl font-semibold text-white mb-2">FILTRE ANTIBACTERIEN</h4><p class="text-gray-400 text-sm mb-4 flex-grow">accessoire pour appareils CPAP ou ventilateurs qui retient bactéries et impuretés dans l’air inspiré, garantissant une respiration plus saine et sécurisée pour le patient.</p><div class="mt-auto"></div></div></div>
+
+                </div>
+            </div>
+        </section>
+
+
+
+        <section id="heartbeat-separator" class="relative w-full">
+            <div class="ekg-wrapper">
+                <svg class="ekg-svg" preserveAspectRatio="none" viewBox="0 0 2000 100" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="ekg-gradient-5" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="var(--color-primary-blue)" />
+                            <stop offset="50%" stop-color="var(--color-primary-blue)" />
+                            <stop offset="50%" stop-color="var(--color-logo-green)" />
+                            <stop offset="100%" stop-color="var(--color-logo-green)" />
+                        </linearGradient>
+                    </defs>
+                    <!-- Path for a single EKG beat (repeated horizontally by the wrapper's animation) -->
+                    <!-- Le path est centré verticalement à y=50. La viewBox=100 permet d'avoir y=50 au centre des 60px de hauteur -->
+                    <path stroke="url(#ekg-gradient-5)" d="
+                        M 0 50 
+                        L 50 50 
+                        C 60 40, 70 30, 80 45  
+                        L 100 50 
+                        L 130 50
+                        L 150 70 
+                        L 170 30 
+                        L 190 60
+                        L 210 50 
+                        L 300 50 
+                        L 350 40 
+                        C 370 35, 400 45, 420 50 
+                        L 1000 50 
+                        M 1000 50
+                        L 1050 50 
+                        C 1060 40, 1070 30, 1080 45  
+                        L 1100 50 
+                        L 1130 50
+                        L 1150 70 
+                        L 1170 30 
+                        L 1190 60
+                        L 1210 50 
+                        L 1300 50 
+                        L 1350 40 
+                        C 1370 35, 1400 45, 1420 50
+                        L 2000 50 
+                    "/>
+                </svg>
+            </div>
+        </section>
+
+        <!-- Section 6: Nos Clients -->
+        <section id="clients" class="h-screen bg-gray-950 text-gray-200 flex flex-col justify-center" data-section="clients">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+                <div class="section-title-container mb-12">
+                    <i class="bi bi-capsule section-icon"></i>
+                    <h2 class="text-4xl font-bold section-title">Ils Nous Font Confiance</h2>
+                </div>
+                <p class="text-center text-lg text-gray-300 mb-10 max-w-2xl mx-auto">
+                    Nos solutions sont adoptées par des hôpitaux, cliniques, laboratoires et startups innovantes à travers le monde.
+                </p>
+                
+                <!-- Grille de logos statique -->
+                <div id="logo-scroller" class="flex justify-center items-center gap-x-12 sm:gap-x-16 md:gap-x-20 flex-wrap">
+                    <!-- Logos avec fond blanc -->
+                    <img src="images/CLIENTS/BMC.jpg" alt="Logo BMC" class="h-24 logo-with-white-bg">
+                    <img src="images/CLIENTS/PHILIPS.jpg" alt="Logo Philips" class="h-24 logo-with-white-bg">
+                    <!-- Logo avec texte sombre sur fond transparent -->
+                    <img src="images/CLIENTS/fisher1.png" alt="Logo Fisher & Paykel" class="h-24 logo-dark-text">
+                    <!-- Logos avec fond coloré -->
+                    <img src="images/CLIENTS/piston.png" alt="Logo Piston" class="h-24 dark:bg-white dark:p-2 dark:rounded-md">
+                    <img src="images/CLIENTS/resmed-logo.png" alt="Logo ResMed" class="h-24 dark:bg-white dark:p-2 dark:rounded-md">
+                </div>
+            </div>
+        </section>
+
+        <section id="heartbeat-separator" class="relative w-full">
+            <div class="ekg-wrapper">
+                <svg class="ekg-svg" preserveAspectRatio="none" viewBox="0 0 2000 100" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="ekg-gradient-6" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="var(--color-logo-green)" />
+                            <stop offset="50%" stop-color="var(--color-logo-green)" />
+                            <stop offset="50%" stop-color="var(--color-primary-blue)" />
+                            <stop offset="100%" stop-color="var(--color-primary-blue)" />
+                        </linearGradient>
+                    </defs>
+                    <!-- Path for a single EKG beat (repeated horizontally by the wrapper's animation) -->
+                    <!-- Le path est centré verticalement à y=50. La viewBox=100 permet d'avoir y=50 au centre des 60px de hauteur -->
+                    <path stroke="url(#ekg-gradient-6)" d="
+                        M 0 50 
+                        L 80 50 L 100 30 L 120 70 L 140 45 L 160 55 L 180 50 
+                        L 300 50 C 320 60, 340 60, 360 50 L 400 50 L 420 60 L 440 40 L 460 50 
+                        L 1000 50 
+                        M 1000 50
+                        L 1080 50 L 1100 30 L 1120 70 L 1140 45 L 1160 55 L 1180 50 
+                        L 1300 50 C 1320 60, 1340 60, 1360 50 L 1400 50 L 1420 60 L 1440 40 L 1460 50 
+                        L 2000 50 
+                    "/>
+                </svg>
+            </div>
+        </section>
+
+        <!-- Section 7: Contact et Carte de Localisation (Contact & Map) -->
+        <section id="contact-map" class="h-screen bg-gray-950 text-gray-200 flex flex-col justify-center" data-section="footer">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+                <div class="section-title-container mb-12">
+                    <i class="bi bi-virus section-icon"></i>
+                    <h2 class="text-4xl font-bold section-title">Notre Bureau et Informations</h2>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    
+                    <!-- 1. Informations de Contact Détaillées -->
+                    <div class="p-8 bg-gray-800 rounded-xl shadow-xl border border-gray-700 h-full flex flex-col justify-center">
+                        <h3 class="text-2xl font-bold mb-6 text-white border-b border-gray-700 pb-3">Nos Coordonnées</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <!-- Location Icon -->
+                                <svg class="w-6 h-6 text-[var(--color-vibrant-green)] mr-4 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.8A2 2 0 0110.586 20.8L6.343 16.657A8 8 0 1117.657 16.657zM15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                                <div>
+                                    <p class="font-semibold text-lg text-white">Adresse du Siège</p>
+                                    <p class="text-gray-400">456 Avenue de france</p>
+                                    <p class="text-gray-400">75013 RABAT, MAROC</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <!-- Phone Icon -->
+                                <svg class="w-6 h-6 text-[var(--color-vibrant-green)] mr-4 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                                <div>
+                                    <p class="font-semibold text-lg text-white">Téléphone</p>
+                                    <p class="text-gray-400">+212 6 612 848 70</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <!-- Mail Icon -->
+                                <svg class="w-6 h-6 text-[var(--color-vibrant-green)] mr-4 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                                <div>
+                                    <p class="font-semibold text-lg text-white">Email Professionnel</p>
+                                    <p class="text-gray-400"><a href="tarik@medicalprotech.ma" class="hover:text-[var(--color-primary-blue)]">contact@medicalpro-tech.fr</a></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 2. Carte de Localisation (prend 2 colonnes sur grand écran) -->
+                    <div class="lg:col-span-2 map-container bg-gray-800 border border-gray-700">
+                        <h3 class="sr-only">Carte de Localisation de Notre Siège</h3>
+                        <!-- Coordonnées centrées sur Paris, France (approx. 456 Avenue de la Santé, 75013 Paris n'est qu'un exemple) -->
+                       <iframe src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3307.8438968688215!2d-6.852265524285947!3d33.99654317317792!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMzPCsDU5JzQ3LjYiTiA2wrA1MCc1OC45Ilc!5e0!3m2!1sfr!2sma!4v1716513877280!5m2!1sfr!2sma" width="800" height="400" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+        <section id="heartbeat-separator" class="relative w-full">
+            <div class="ekg-wrapper">
+                <svg class="ekg-svg" preserveAspectRatio="none" viewBox="0 0 2000 100" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="ekg-gradient-7" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="var(--color-primary-blue)" />
+                            <stop offset="50%" stop-color="var(--color-primary-blue)" />
+                            <stop offset="50%" stop-color="var(--color-logo-green)" />
+                            <stop offset="100%" stop-color="var(--color-logo-green)" />
+                        </linearGradient>
+                    </defs>
+                    <!-- Path for a single EKG beat (repeated horizontally by the wrapper's animation) -->
+                    <!-- Le path est centré verticalement à y=50. La viewBox=100 permet d'avoir y=50 au centre des 60px de hauteur -->
+                    <path stroke="url(#ekg-gradient-7)" d="
+                        M 0 50 
+                        L 50 50 
+                        C 60 40, 70 30, 80 45  
+                        L 100 50 
+                        L 130 50
+                        L 150 70 
+                        L 170 30 
+                        L 190 60
+                        L 210 50 
+                        L 300 50 
+                        L 350 40 
+                        C 370 35, 400 45, 420 50 
+                        L 1000 50 
+                        M 1000 50
+                        L 1050 50 
+                        C 1060 40, 1070 30, 1080 45  
+                        L 1100 50 
+                        L 1130 50
+                        L 1150 70 
+                        L 1170 30 
+                        L 1190 60
+                        L 1210 50 
+                        L 1300 50 
+                        L 1350 40 
+                        C 1370 35, 1400 45, 1420 50 
+                        L 2000 50 
+                    "/>
+                </svg>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="footer" data-section="footer" class="text-white py-12" style="background-image: linear-gradient(to right, var(--color-primary-blue), var(--color-logo-green));">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-y-12 md:gap-8">
+            
+            <div>
+                <h5 class="text-xl font-bold mb-4 text-white">Medical Pro-Tech</h5>
+                <p class="text-sm text-gray-200">
+                   Spécialisés en solutions médicales respiratoires, nous proposons des CPAP, ventilateurs, concentrateurs d’oxygène et accessoires pour améliorer le confort et la santé de nos patients.
+                   
+                </p>
+            </div>
+            
+            <div>
+                <h5 class="text-lg font-semibold mb-4 text-white">Plan de site</h5>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#nous" class="text-gray-200 hover:text-white transition duration-300">Qui sommes-nous</a></li>
+                    <li><a href="#services" class="text-gray-200 hover:text-white transition duration-300">Nos Services</a></li>
+                    <li><a href="#produits" class="text-gray-200 hover:text-white transition duration-300">Nos Produits</a></li>
+                    <li><a href="#entreprise" class="text-gray-200 hover:text-white transition duration-300">À Propos</a></li>
+                    <li><a href="#clients" class="text-gray-200 hover:text-white transition duration-300">Clients</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h5 class="text-lg font-semibold mb-4 text-white">Nos Produits</h5>
+                <ul class="space-y-2 text-sm">
+                    <li class="text-gray-200">CPAP</li>
+                    <li class="text-gray-200">VNI</li>
+                    <li class="text-gray-200">Masques</li>
+                    <li class="text-gray-200">Concentrateurs</li>
+                    <li class="text-gray-200">Accessoires</li>
+                </ul>
+            </div>
+            
+            <div>
+                <h5 class="text-lg font-semibold mb-4 text-white">Contactez-Nous</h5>
+                <!-- Ce lien pointe maintenant vers la nouvelle section map -->
+                <p id="contact" class="text-sm text-gray-200">
+                    456 Avenue de france
+                    <br>
+                    75013 RABAT, MAROC
+                </p>
+                <p class="text-sm text-gray-200 mt-2">
+                    Email: <a href="mailto:contact@medicalpro-tech.fr" class="text-gray-200 hover:text-white transition duration-300">contact@medicalpro-tech.fr</a>
+                    <br><br>
+                    Téléphone: +212 6 612 848 70
+
+                </p>
+            </div>
+        </div>
+        
+        <div class="mt-8">
+            <div class="h-px max-w-7xl mx-auto" style="background-image: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.25), transparent);"></div>
+            <div class="pt-8 text-center">
+                 <p class="text-sm text-gray-200">&copy; 2025 Medical Pro-Tech. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Modal pour les informations détaillées -->
+    <div id="info-modal" class="fixed inset-0 z-[100] flex items-center justify-center p-4 transition-opacity duration-300 opacity-0 pointer-events-none">
+        <!-- Overlay avec flou -->
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
+        
+        <!-- Contenu du Modal -->
+        <div id="modal-content" class="relative bg-gray-800 rounded-2xl shadow-2xl w-full max-w-2xl p-8 border border-gray-700 transform scale-95 transition-transform duration-300">
+            <h3 id="modal-title" class="text-3xl font-bold text-white mb-4"></h3>
+            <div id="modal-description" class="text-gray-300 leading-relaxed"></div>
+            
+            <!-- Bouton de fermeture -->
+            <button id="modal-close-btn" class="absolute top-4 right-4 text-gray-500 hover:text-white transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript for Interactions -->
+    <script src="js/main.js"></script>
+    
+</body>
+</html>
